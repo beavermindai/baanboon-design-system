@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baan Boon · Marketing site (UI kit)</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel" data-presets="env,react">
+    const { useState } = React;
+    const ASSETS = "../../assets/";
+
+    /* ─── NavBar ────────────────────────────────────────── */
+    function NavBar({ active, onNav }) {
+      const items = ["About Us", "Product", "Store", "Service", "Article", "Contact Us"];
+      return (
+        <nav className="bb-nav">
+          <a className="bb-nav__logo" href="#" onClick={(e) => { e.preventDefault(); onNav("About Us"); }}>
+            <img src={ASSETS + "logo.png"} alt="Baan Boon" />
+          </a>
+          <ul className="bb-nav__links">
+            {items.map((n) => (
+              <li key={n}>
+                <a href="#" className={active === n ? "is-active" : ""} onClick={(e) => { e.preventDefault(); onNav(n); }}>{n}</a>
+              </li>
+            ))}
+          </ul>
+          <div className="bb-nav__socials">
+            <a href="https://www.facebook.com/brooms.baanboon" target="_blank" rel="noopener" aria-label="Facebook">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.3-1.5 1.6-1.5h1.7V4.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.5V14h2.6v8h3.4z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/baanboon.brooms/?hl=en" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+          </div>
+        </nav>
+      );
+    }
+
+    /* ─── Footer ────────────────────────────────────────── */
+    function Footer() {
+      return (
+        <footer className="bb-footer">
+          <div className="bb-footer__logo">
+            <img src={ASSETS + "logo.png"} alt="Baan Boon" />
+          </div>
+          <div className="bb-footer__cols">
+            <div className="bb-footer__col">
+              <p className="bb-footer__brand">Baan Boon Brooms</p>
+              <p className="bb-footer__thai">บ้านบูรณ์</p>
+            </div>
+            <div className="bb-footer__col">
+              <p className="bb-footer__eye">For contact and ordering</p>
+              <p>Line : <a href="https://lin.ee/xOK4J6Q" target="_blank" rel="noopener">@baanboonbrooms</a></p>
+              <p>Email : <a href="mailto:baanboon@somboonphol.com">baanboon@somboonphol.com</a></p>
+            </div>
+            <div className="bb-footer__col">
+              <div className="bb-footer__socials">
+                <a href="https://lin.ee/xOK4J6Q" target="_blank" rel="noopener" aria-label="Line">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 4 3.6 7.3 8.6 8 .4.1.9.2 1 .6.1.3 0 .8 0 1.2l-.2.9c0 .3-.2 1.1.9.6 1.1-.5 6-3.5 8.2-6 1.5-1.7 2.5-3.5 2.5-5.3 0-4.4-4.5-8-10-8z"/></svg>
+                </a>
+                <a href="https://www.facebook.com/brooms.baanboon" target="_blank" rel="noopener" aria-label="Facebook">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.3-1.5 1.6-1.5h1.7V4.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.5V14h2.6v8h3.4z"/></svg>
+                </a>
+                <a href="https://www.instagram.com/baanboon.brooms/?hl=en" target="_blank" rel="noopener" aria-label="Instagram">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+          <p className="bb-footer__copy">© Somboonphol Craft Co., Ltd., Thailand</p>
+        </footer>
+      );
+    }
+
+    /* ─── SectionHeader ─────────────────────────────────── */
+    function SectionHeader({ children, accent }) {
+      return (
+        <div className="bb-section-head">
+          <h2 className="bb-section-head__title">{children}</h2>
+          {accent && <p className="bb-section-head__accent">{accent}</p>}
+          <div className="bb-section-head__rule" />
+        </div>
+      );
+    }
+
+    /* ─── AboutPage ─────────────────────────────────────── */
+    function AboutPage() {
+      return (
+        <main className="bb-page">
+          <SectionHeader accent="— our story.">OUR STORY</SectionHeader>
+          <div className="bb-hero-pair">
+            <img src={ASSETS + "hero-artisan.jpg"} alt="Sorting sorghum" />
+            <img src={ASSETS + "hero-workshop.jpg"} alt="Binding a broom" />
+          </div>
+          <div className="bb-prose">
+            <p>Baan Boon is a manufacturer and exporter of natural handcrafted sorghum brooms and brushes.</p>
+            <p>With our expertise in handmade brooms and brushes, our local artisans have gently crafted these sorghum brooms and brushes for more than <strong>35 years</strong>. What makes our brooms unique from others are quality and design. We select high-quality sorghum that is long-lasting and pollen-free.</p>
+            <p>In the past three decades, we have created more than <strong>1,000 designs</strong> which were made and exported to more than <strong>12 countries</strong> such as Japan, South Korea, Taiwan, the United States, the United Kingdom, Italy, Sweden, Switzerland, France, Germany, Australia, etc.</p>
+            <p>At Baan Boon, we treat all of our employees like a family. Most of our employees have been working with us since the beginning. We also continuously encourage local workforce to support the community's employability and artisanal skills.</p>
+          </div>
+          <div className="bb-illustration-break">
+            <img src={ASSETS + "broom-bid.png"} alt="" />
+          </div>
+          <SectionHeader accent="— our product.">OUR PRODUCT</SectionHeader>
+          <div className="bb-prose">
+            <p>Our sorghum brooms &amp; brushes save environment as they are pollen-free. With high cleaning capacity, they can be used on all kinds of floor surface: wood, marble, cemented, carpeted, etc.</p>
+            <p>It also can be used for different purposes: for indoor and outdoor cleaning, sweeping or cleaning on a table, bed, furniture, car seats, shoes, computer keyboards, etc. without using a vacuum or any electricity energy.</p>
+          </div>
+          <div className="bb-recognition">
+            <h3 className="bb-recognition__title">In 2007, we received the Seal of Excellence for Handicrafts (South East Asia) Programme awarded by UNESCO and AHPADA.</h3>
+            <div className="bb-recognition__seals">
+              <img src={ASSETS + "unesco-logo.png"} alt="UNESCO" />
+              <img src={ASSETS + "ahpada-logo.png"} alt="AHPADA" />
+            </div>
+          </div>
+        </main>
+      );
+    }
+
+    /* ─── ProductPage + ProductDetail ───────────────────── */
+    const PRODUCTS = [
+      { img: "product-1.jpg", name: "Sapphire Hand Brush", price: "฿ 980", tag: "Hand brush", aspect: "3/4" },
+      { img: "product-2.jpg", name: "Tin Tall", price: "฿ 1,250", tag: "Sweeper", aspect: "3/4" },
+      { img: "product-3.jpg", name: "Emerald Companion", price: "฿ 1,400", tag: "Hand brush", aspect: "3/4" },
+      { img: "product-4.jpg", name: "Bid Classic", price: "฿ 1,490", tag: "Sweeper", aspect: "3/4" },
+      { img: "product-5.jpg", name: "Workshop Bundle", price: "฿ 2,200", tag: "Set", aspect: "3/2" },
+      { img: "product-6.jpg", name: "Walnut Handle", price: "฿ 1,150", tag: "Hand brush", aspect: "3/4" },
+      { img: "product-7.jpg", name: "Tall Tin Indigo", price: "฿ 1,380", tag: "Sweeper", aspect: "3/4" },
+      { img: "product-8.jpg", name: "Linen Stand", price: "฿ 980", tag: "Hand brush", aspect: "3/4" },
+      { img: "product-9.jpg", name: "Pair · Natural", price: "฿ 1,890", tag: "Set", aspect: "3/2" },
+      { img: "product-10.jpg", name: "Ribbon Hanger", price: "฿ 820", tag: "Mini", aspect: "3/4" },
+    ];
+
+    function ProductPage({ onOpen }) {
+      const [filter, setFilter] = useState("All");
+      const tags = ["All", "Hand brush", "Sweeper", "Set", "Mini"];
+      const shown = filter === "All" ? PRODUCTS : PRODUCTS.filter((p) => p.tag === filter);
+      return (
+        <main className="bb-page">
+          <SectionHeader accent="— our product.">OUR PRODUCT</SectionHeader>
+          <div className="bb-note">
+            <span className="bb-note__pencil">✎</span>
+            <span><strong>Baan Boon's Note:</strong> To purchase our products, feel free to visit <a href="https://shop.line.me/@baanboonbrooms" target="_blank" rel="noopener">Line My Shop</a> (Thailand) or <a href="https://www.instagram.com/baanboon.brooms/?hl=en" target="_blank" rel="noopener">Instagram</a> (International).</span>
+          </div>
+          <div className="bb-filters">
+            {tags.map((t) => (
+              <button key={t} className={"bb-chip " + (filter === t ? "is-on" : "")} onClick={() => setFilter(t)}>{t}</button>
+            ))}
+            <span className="bb-filters__count">{shown.length} of {PRODUCTS.length}</span>
+          </div>
+          <div className="bb-product-grid">
+            {shown.map((p) => (
+              <button key={p.img} className="bb-product-card" onClick={() => onOpen && onOpen(p)} style={{ gridColumn: p.aspect === "3/2" ? "span 2" : "span 1" }}>
+                <div className="bb-product-card__img" style={{ backgroundImage: `url(${ASSETS}${p.img})`, aspectRatio: p.aspect }} />
+                <div className="bb-product-card__body">
+                  <span className="bb-eyebrow">{p.tag}</span>
+                  <h4 className="bb-product-card__name">{p.name}</h4>
+                  <span className="bb-product-card__price">{p.price}</span>
+                </div>
+              </button>
+            ))}
+          </div>
+        </main>
+      );
+    }
+
+    function ProductDetail({ product, onClose }) {
+      if (!product) return null;
+      return (
+        <div className="bb-overlay" onClick={onClose}>
+          <div className="bb-detail" onClick={(e) => e.stopPropagation()}>
+            <button className="bb-detail__close" onClick={onClose} aria-label="Close">×</button>
+            <div className="bb-detail__img" style={{ backgroundImage: `url(${ASSETS}${product.img})` }} />
+            <div className="bb-detail__info">
+              <span className="bb-eyebrow">{product.tag}</span>
+              <h2 className="bb-detail__name">{product.name}</h2>
+              <p className="bb-detail__price">{product.price}</p>
+              <p className="bb-detail__copy">Hand-bound sorghum bristle, dyed with natural pigment. Each piece is made by an artisan in our workshop in Thailand and signed on the binding thread. Pollen-free; safe on wood, marble, carpet, and delicate surfaces.</p>
+              <ul className="bb-detail__meta">
+                <li><span>Bristle</span><span>Sorghum, pollen-free</span></li>
+                <li><span>Handle</span><span>Salvaged hardwood</span></li>
+                <li><span>Binding</span><span>Cotton thread, hand-tied</span></li>
+                <li><span>Length</span><span>32 cm</span></li>
+              </ul>
+              <div className="bb-detail__actions">
+                <button className="bb-btn bb-btn--primary">ORDER ON LINE</button>
+                <button className="bb-btn bb-btn--text">DM on Instagram →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    /* ─── StorePage ─────────────────────────────────────── */
+    const STORES = [
+      { region: "Bangkok", name: "Atelier Pichita", area: "Ari", note: "Mon–Sat · 10:00–19:00" },
+      { region: "Bangkok", name: "Slowcombo", area: "Charoenkrung", note: "Daily · 11:00–20:00" },
+      { region: "Bangkok", name: "Casa Pagoda", area: "Ekkamai", note: "Tue–Sun · 11:00–19:00" },
+      { region: "Chiang Mai", name: "Sop Moei Arts", area: "Old City", note: "Wed–Mon · 10:00–18:00" },
+      { region: "Chiang Mai", name: "The Goodcery", area: "Nimman", note: "Daily · 09:00–20:00" },
+      { region: "International", name: "Postalco Tokyo", area: "Shibuya, Japan", note: "By appointment" },
+      { region: "International", name: "Tortoise General Store", area: "Venice, USA", note: "Daily · 11:00–18:00" },
+    ];
+    function StorePage() {
+      const regions = ["Bangkok", "Chiang Mai", "International"];
+      return (
+        <main className="bb-page">
+          <SectionHeader accent="— our stores.">OUR STORES</SectionHeader>
+          <p className="bb-lead">Baan Boon brooms are stocked at a small set of carefully chosen partners — independent design shops and craft galleries, in Thailand and abroad. Visit any to see the work in person, or order directly via Line.</p>
+          {regions.map((r) => (
+            <section key={r} className="bb-store-region">
+              <h3 className="bb-store-region__title">{r}</h3>
+              <ul className="bb-store-list">
+                {STORES.filter((s) => s.region === r).map((s) => (
+                  <li key={s.name} className="bb-store">
+                    <div className="bb-store__row">
+                      <span className="bb-store__name">{s.name}</span>
+                      <span className="bb-store__area">{s.area}</span>
+                      <span className="bb-store__note">{s.note}</span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </main>
+      );
+    }
+
+    /* ─── ArticlePage ───────────────────────────────────── */
+    const ARTICLES = [
+      { img: "hero-workshop.jpg", date: "March 2025", source: "a day Magazine", title: "Thirty-five years of binding sorghum", excerpt: "Inside the family workshop where every broom is signed on the binding thread." },
+      { img: "hero-artisan.jpg", date: "January 2025", source: "The Continuum", title: "How a hand-broom outlasts a vacuum", excerpt: "Why the old way — pollen-free sorghum on hardwood — still cleans best." },
+      { img: "product-collection.png", date: "October 2024", source: "DesignWanted", title: "Baan Boon's quiet design language", excerpt: "On craft, restraint, and exporting Thai broom-making to 12 countries." },
+      { img: "product-3.jpg", date: "August 2024", source: "Casa Living Korea", title: "The handbrush as everyday object", excerpt: "A photo essay on the smallest broom in our collection." },
+    ];
+    function ArticlePage() {
+      return (
+        <main className="bb-page">
+          <SectionHeader accent="— articles & press.">OUR INTERVIEW</SectionHeader>
+          <p className="bb-lead">Selected press and interviews from over the years.</p>
+          <article className="bb-article bb-article--feature">
+            <div className="bb-article__img" style={{ backgroundImage: `url(${ASSETS}${ARTICLES[0].img})` }} />
+            <div className="bb-article__body">
+              <span className="bb-eyebrow">{ARTICLES[0].source} · {ARTICLES[0].date}</span>
+              <h3 className="bb-article__title">{ARTICLES[0].title}</h3>
+              <p className="bb-article__excerpt">{ARTICLES[0].excerpt}</p>
+              <a className="bb-link" href="#">Read the interview →</a>
+            </div>
+          </article>
+          <div className="bb-article-grid">
+            {ARTICLES.slice(1).map((a) => (
+              <article key={a.title} className="bb-article">
+                <div className="bb-article__img" style={{ backgroundImage: `url(${ASSETS}${a.img})`, aspectRatio: "4/3" }} />
+                <div className="bb-article__body">
+                  <span className="bb-eyebrow">{a.source} · {a.date}</span>
+                  <h4 className="bb-article__title">{a.title}</h4>
+                  <p className="bb-article__excerpt">{a.excerpt}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </main>
+      );
+    }
+
+    /* ─── ContactPage ───────────────────────────────────── */
+    function ContactPage() {
+      const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
+      const [sent, setSent] = useState(false);
+      const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
+      const submit = (e) => { e.preventDefault(); setSent(true); };
+      return (
+        <main className="bb-page bb-page--narrow">
+          <SectionHeader accent="— say hello.">CONTACT US</SectionHeader>
+          <div className="bb-contact-grid">
+            <div className="bb-contact-info">
+              <p className="bb-contact-info__brand">Baan Boon Brooms</p>
+              <p className="bb-contact-info__thai">บ้านบูรณ์</p>
+              <p className="bb-contact-info__copy">For wholesale, custom designs, or to visit the workshop — drop us a line. We answer in English, Thai, or Japanese.</p>
+              <dl className="bb-contact-info__list">
+                <div><dt>Line</dt><dd><a href="https://lin.ee/xOK4J6Q" target="_blank" rel="noopener">@baanboonbrooms</a></dd></div>
+                <div><dt>Email</dt><dd><a href="mailto:baanboon@somboonphol.com">baanboon@somboonphol.com</a></dd></div>
+                <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/baanboon.brooms/?hl=en" target="_blank" rel="noopener">@baanboon.brooms</a></dd></div>
+                <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/brooms.baanboon" target="_blank" rel="noopener">brooms.baanboon</a></dd></div>
+              </dl>
+            </div>
+            {sent ? (
+              <div className="bb-contact-thanks">
+                <span className="bb-script">Thanks for submitting!</span>
+                <p>We'll reply within a day or two. In the meantime, follow along on <a href="https://www.instagram.com/baanboon.brooms/?hl=en" target="_blank" rel="noopener">Instagram</a>.</p>
+              </div>
+            ) : (
+              <form className="bb-contact-form" onSubmit={submit}>
+                <div className="bb-field-row">
+                  <div className="bb-field"><label>Name</label><input value={form.name} onChange={set("name")} required /></div>
+                  <div className="bb-field"><label>Email</label><input type="email" value={form.email} onChange={set("email")} required /></div>
+                </div>
+                <div className="bb-field"><label>Subject</label><input value={form.subject} onChange={set("subject")} /></div>
+                <div className="bb-field"><label>Message</label><textarea rows="5" value={form.message} onChange={set("message")} required /></div>
+                <button type="submit" className="bb-btn bb-btn--accent">SEND</button>
+              </form>
+            )}
+          </div>
+        </main>
+      );
+    }
+
+    /* ─── App ───────────────────────────────────────────── */
+    function App() {
+      const [page, setPage] = useState("About Us");
+      const [openProduct, setOpenProduct] = useState(null);
+      let body;
+      switch (page) {
+        case "About Us":   body = <AboutPage />; break;
+        case "Product":    body = <ProductPage onOpen={setOpenProduct} />; break;
+        case "Store":      body = <StorePage />; break;
+        case "Service":    body = <StorePage />; break;
+        case "Article":    body = <ArticlePage />; break;
+        case "Contact Us": body = <ContactPage />; break;
+        default:           body = <AboutPage />;
+      }
+      return (
+        <div data-screen-label={page}>
+          <NavBar active={page} onNav={setPage} />
+          {body}
+          <Footer />
+          {openProduct && <ProductDetail product={openProduct} onClose={() => setOpenProduct(null)} />}
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>

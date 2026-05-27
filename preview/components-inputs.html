@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;background:var(--bg-1);font-family:var(--font-sans);padding:28px;color:var(--fg-1)}
+  .form{display:flex;flex-direction:column;gap:18px;max-width:480px}
+  .field{display:flex;flex-direction:column;gap:6px}
+  label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg-3);font-weight:600}
+  input,textarea{font-family:var(--font-sans);font-size:15px;padding:6px 0;background:transparent;border:none;border-bottom:1px solid var(--border-strong);color:var(--fg-1);outline:none;border-radius:0}
+  input::placeholder,textarea::placeholder{color:var(--fg-3);font-style:italic}
+  input:focus,textarea:focus{border-bottom-color:var(--bb-sorghum);border-bottom-width:2px;margin-bottom:-1px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+</style></head><body>
+  <div class="form">
+    <div class="row">
+      <div class="field"><label>Name</label><input value="Pim" /></div>
+      <div class="field"><label>Email</label><input value="pim@somboonphol.com" /></div>
+    </div>
+    <div class="field"><label>Message</label><input placeholder="Tell us about your project…" /></div>
+  </div>
+</body></html>

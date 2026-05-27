@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;background:var(--bg-1);font-family:var(--font-sans);padding:24px;color:var(--fg-1);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:6px 12px;border-radius:999px;background:var(--bg-2);color:var(--fg-1);border:1px solid var(--border-hair)}
+  .chip.solid{background:var(--bb-ink);color:var(--bb-paper);border:none}
+  .chip.accent{background:var(--bb-sorghum);color:var(--bb-ink);border:none}
+  .chip.outline{background:transparent;border-color:var(--border-strong)}
+  .tag{display:inline-flex;align-items:center;gap:6px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;padding:4px 10px;background:var(--bb-paper);color:var(--fg-3);border:1px solid var(--border-hair);border-radius:0}
+  .badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;padding:4px 10px;border-radius:0;background:var(--bb-leaf);color:#fff}
+  .badge.indigo{background:var(--bb-indigo)}
+  .dot{width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block}
+</style></head><body>
+  <span class="chip solid">Featured</span>
+  <span class="chip accent">New</span>
+  <span class="chip">All products</span>
+  <span class="chip outline">In stock</span>
+  <span class="tag"><span class="dot"></span>Hand-made</span>
+  <span class="tag">35+ years</span>
+  <span class="badge">UNESCO 2007</span>
+  <span class="badge indigo">Export</span>
+</body></html>
